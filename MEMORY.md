@@ -1,5 +1,7 @@
 # Long-term Memory
 
+> Chuẩn hoá 2026-12-17: runtime hiện tại DSH; workspace `/data/warmdream-org/`; Git: task/heartbeat tự tạo PR, chỉ commit + push lên PR mới hoặc PR đang mở liên quan, không push `main`, không tự merge/close. Ghi chú lịch sử giữ nguyên bối cảnh.
+
 Memory dài hạn cho Bột trên dự án này. Mỗi entry khi có thay đổi cơ chế, sự cố hay bài học đều ghi vào đây. Đọc MEMORY.md trước mọi task lớn để không lặp lại lỗi cũ.
 
 Cập nhật lần cuối: 2026-10-02 — bootstrap instruction files + xây dựng landing page + loại bỏ nhãn hiệu + viết lại copy Công ty TNHH WarmDream.
@@ -12,7 +14,7 @@ Cập nhật lần cuối: 2026-10-02 — bootstrap instruction files + xây d�
 - Số liệu pháp lý (MST 3101159641, địa chỉ, người đại diện, ngày hoạt động, mã ngành) khớp nguồn `masothue.com/3101159641-cong-ty-tnhh-warmdream`. KHÔNG bịa.
 - Token CSS trong `assets/styles.css` là nguồn sự thật; KHÔNG hardcode giá trị ngoài token ở view mới.
 - Brand assets (`assets/warm-dream-*.{png,svg}`) dùng lại bộ từ `diepxuan/warmdream`; chỉ thay khi Sếp phê duyệt asset mới.
-- Workspace root `/data/warmdream-org/`; remote `https://github.com/diepxuan/warmdream.org.git`, branch `main`; mỗi task = 1 branch = 1 PR, không commit thẳng `main`, không tự push/PR/merge.
+- Workspace root `/data/warmdream-org/`; remote `https://github.com/diepxuan/warmdream.org.git`, branch `main`; mỗi task = 1 branch = 1 PR mới hoặc cập nhật PR đang mở liên quan; được tự tạo PR cho task/heartbeat; không commit thẳng `main`; không push `main`; không tự merge/close.
 - CNAME chưa cấu hình; không tự tạo file CNAME — chờ Sếp.
 
 ---

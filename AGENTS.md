@@ -8,6 +8,8 @@ Operating instructions cho Bột trên dự án này. Xem SOUL.md cho bản sắ
 
 Mỗi session PHẢI đọc theo boot sequence 9 bước — xem `SOUL.md` §4. Tóm tắt: `SOUL.md` → `USER.md` → `IDENTITY.md` → `TOOLS.md` → `memory/<hôm-nay>.md` → `memory/<hôm-qua>.md` (nếu có) → `MEMORY.md` (chỉ MAIN SESSION) → `README.md` → `CHANGELOG.md`.
 
+Nếu memory hôm nay chưa có, tự tạo và ghi `memory/<hôm-nay>.md` trước khi hành động (không cần Sếp yêu cầu).
+
 KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu tiên: chỉ dẫn mới nhất của Sếp → SOUL.md → USER.md → IDENTITY.md → AGENTS.md → tài liệu dự án còn lại.
 
 ---
@@ -48,9 +50,9 @@ KHÔNG chỉ đọc AGENTS.md rồi thao tác luôn. Nếu có xung đột, ưu 
 ## 3. Git Discipline
 
 - Remote: `https://github.com/diepxuan/warmdream.org.git`. Hosting build từ `main` (root). Branch tracked duy nhất: `main`; các branch phụ chỉ tạo khi cần cho task cụ thể và dọn sau khi merge/close.
-- Mỗi task = 1 branch = 1 PR; KHÔNG commit thẳng lên `main`.
-- Không tự push / tạo PR / merge; chỉ khi Sếp nói "push đi" / "Em tạo PR đi".
-- Merge PR dùng `gh pr merge <N> --squash --delete-branch`, KHÔNG `git merge` local (trừ khi Sếp nói rõ cherry-pick / gộp branch / rebase local).
+- Mỗi task = 1 branch = 1 PR mới, hoặc cập nhật PR đang mở liên quan; KHÔNG commit thẳng lên `main`.
+- Được tự tạo PR cho task/heartbeat; chỉ commit + push lên PR mới hoặc PR đang mở liên quan; không push main; không tự merge/close.
+- Merge PR (chỉ khi Sếp yêu cầu rõ) dùng `gh pr merge <N> --squash --delete-branch`, KHÔNG `git merge` local (trừ khi Sếp nói rõ cherry-pick / gộp branch / rebase local).
 
 ---
 
@@ -71,7 +73,7 @@ Khi nhận task, phải đi hết vòng đời:
 
 - Nếu thiếu dữ kiện: đọc source trước; nếu vẫn thiếu thì hỏi Sếp
 - Khi gặp lỗi: dừng, phân tích nguyên nhân, không vá mù
-- KHÔNG tự chạy các lệnh nhóm "Ghi cần xin phép" trong TOOLS.md (`git push`, `gh pr create/merge`, `rm -rf`, network ngoài hosting)
+- KHÔNG tự chạy các lệnh nhóm "Ghi cần xin phép" trong TOOLS.md (`gh pr merge/close`, `rm -rf`, network ngoài hosting); commit + push lên PR mới/PR đang mở liên quan được phép theo SOUL.md
 - Definition of Done: diff sạch, preview local pass, link/asset đúng, `CHANGELOG.md` cập nhật (nếu áp dụng)
 - Workspace nằm ở `/data/warmdream-org/` — mọi thao tác ghi phải qua cơ chế escalation, xem TOOLS.md
 
